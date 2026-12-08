@@ -1,0 +1,177 @@
+<style type="text/css">
+    
+    body, html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden; 
+        background-color: #0a0a12; 
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+
+    .background-gradient {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a12 100%);
+        z-index: -1;
+    }
+
+    .container {
+        text-align: center;
+        z-index: 10;
+        position: relative;
+    }
+
+    .heart {
+        position: relative;
+        width: 100px;
+        height: 90px;
+        margin: 0 auto 40px;
+        transition: transform 0.1s ease-in-out; /* Плавность для JS */
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        width: 52px;
+        height: 80px;
+        border-radius: 50px 50px 0 0;
+        background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+    }
+
+    .heart::before {
+        left: 50px;
+        transform: rotate(-45deg);
+        transform-origin: 0 100%;
+    }
+
+    .heart::after {
+        left: 0;
+        transform: rotate(45deg);
+        transform-origin: 100% 100%;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        font-weight: 300;
+        letter-spacing: 2px;
+        text-shadow: 0 0 10px rgba(255, 117, 140, 0.5);
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 1.2rem;
+        opacity: 0.8;
+        max-width: 80%;
+        margin: 0 auto;
+    }
+
+    .music-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 30px;
+        cursor: pointer;
+        backdrop-filter: blur(5px);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 100;
+        outline: none;
+    }
+
+    .music-btn:hover {
+        background: rgba(255, 255, 255, 0.2);
+        box-shadow: 0 0 15px rgba(255, 117, 140, 0.4);
+    }
+
+    .music-icon {
+        font-size: 1.2rem;
+    }
+</style>
+
+<!-- Фон -->
+<div class="background-gradient"></div>
+
+<!-- Основной контент -->
+<div class="container">
+    <!-- Сердечко -->
+    <div class="heart" id="heart"></div>
+    
+    <!-- Текст -->
+    <h1>For you)</h1>
+    <p>Because u are my world</p>
+</div>
+
+<!-- Кнопка управления музыкой -->
+<button id="musicBtn" class="music-btn">
+    <span class="music-icon">🎵</span>
+    <span id="btnText">Играть</span>
+</button>
+
+<!-- Аудио элемент -->
+<audio id="player" loop>
+    <source src="song.mp3" type="audio/mpeg">
+    Ваш браузер не поддерживает аудио.
+</audio>
+
+<script>
+    // Логика биения сердца без
+    const heart = document.getElementById('heart');
+    
+    function beatHeart() {
+        // Имитация двойного удара сердца
+        heart.style.transform = 'scale(1.15)';
+        
+        setTimeout(() => {
+            heart.style.transform = 'scale(1)';
+            
+            setTimeout(() => {
+                heart.style.transform = 'scale(1.15)';
+                
+                setTimeout(() => {
+                    heart.style.transform = 'scale(1)';
+                }, 150); // Второй удар
+                
+            }, 150); // Пауза между ударами
+        }, 150); // Первый удар
+    }
+
+    // Запускаем цикл биения каждые 1.5 секунды
+    setInterval(beatHeart, 1500);
+
+
+    // Управление музыкой
+    const musicBtn = document.getElementById('musicBtn');
+    const player = document.getElementById('player');
+    const btnText = document.getElementById('btnText');
+    let isPlaying = false;
+
+    musicBtn.addEventListener('click', () => {
+        if (!isPlaying) {
+            player.play();
+            btnText.textContent = 'Пауза';
+            isPlaying = true;
+        } else {
+            player.pause();
+            btnText.textContent = 'Играть';
+            isPlaying = false;
+        }
+    });
+
+</script>
